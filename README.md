@@ -134,3 +134,17 @@ La persistencia del sistema corre sobre un contenedor **SQL Server 2022** gestio
    docker exec atletismo-sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "TuPasswordFuerte123!" -C -Q "CREATE DATABASE AtletismoDB;"
    ```
 3. Ejecutar la aplicación Spring Boot (`./mvnw spring-boot:run`) para que **Hibernate** (`ddl-auto=update`) genere automáticamente las **8 tablas**: `atletas`, `disciplinas`, `entrenadores`, `inscripciones`, `pistas`, `reservas_pista`, `sedes` y `torneos`.
+---
+
+## API REST y Endpoints (Etapa 4)
+
+Backend estructurado por capas (`repository`, `service`, `controller`, `exception` y `config`) exponiendo operaciones CRUD completas (`GET`, `POST`, `PUT`, `DELETE`) en formato JSON y con CORS habilitado para `/api/**`:
+
+* `/api/sedes` — Gestión de sedes deportivas
+* `/api/pistas` — Gestión de pistas asociadas a cada sede
+* `/api/disciplinas` — Catálogo de pruebas atléticas
+* `/api/entrenadores` — Registro de entrenadores (validación de DNI único)
+* `/api/atletas` — Registro de atletas y asignación de entrenador
+* `/api/torneos` — Administración de torneos (validación de rango de fechas)
+* `/api/inscripciones` — Inscripción de atletas por torneo y disciplina (control de duplicados y registro de marcas)
+* `/api/reservas` — Reserva horaria de pistas con validación anti-solapamiento
