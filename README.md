@@ -112,7 +112,7 @@ erDiagram
         bigint atleta_id FK
         bigint entrenador_id FK
     }
-    ---
+```
 
 ## Infraestructura y Base de Datos (Docker + SQL Server)
 
