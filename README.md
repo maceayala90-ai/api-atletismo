@@ -112,3 +112,25 @@ erDiagram
         bigint atleta_id FK
         bigint entrenador_id FK
     }
+    ---
+
+## Infraestructura y Base de Datos (Docker + SQL Server)
+
+La persistencia del sistema corre sobre un contenedor **SQL Server 2022** gestionado con Docker Compose (`docker-compose.yml`), lo que garantiza un entorno aislado y reproducible en cualquier equipo.
+
+### Configuración del Contenedor
+* **Motor:** Microsoft SQL Server 2022 Developer
+* **Base de datos:** `AtletismoDB`
+* **Puerto expuesto:** `1433`
+* **Persistencia:** Volumen Docker `sqlserver_atletismo_data`
+
+### Pasos para levantar la base de datos desde cero
+1. Iniciar el contenedor en segundo plano:
+   ```bash
+   docker compose up -d
+   ```
+2. Crear la base de datos inicial `AtletismoDB`:
+   ```bash
+   docker exec atletismo-sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "TuPasswordFuerte123!" -C -Q "CREATE DATABASE AtletismoDB;"
+   ```
+3. Ejecutar la aplicación Spring Boot (`./mvnw spring-boot:run`) para que **Hibernate** (`ddl-auto=update`) genere automáticamente las **8 tablas**: `atletas`, `disciplinas`, `entrenadores`, `inscripciones`, `pistas`, `reservas_pista`, `sedes` y `torneos`.
