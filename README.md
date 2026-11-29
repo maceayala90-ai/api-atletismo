@@ -1,0 +1,114 @@
+# Sistema de Gestión de Pistas y Torneos de Atletismo
+
+## Descripción de la Aplicación
+API RESTful y aplicación web integral desarrollada en **Java con Spring Boot** y **SQL Server (Docker)** para administrar de forma centralizada la infraestructura, los deportistas y las competencias de un complejo de atletismo. 
+
+El sistema permite:
+* **Gestión de Infraestructura:** Administrar sedes deportivas, sus pistas (superficie, longitud y andariveles) y controlar las reservas horarias evitando superposiciones.
+* **Gestión Deportiva:** Registrar atletas, entrenadores asignados y las distintas disciplinas de pista y campo.
+* **Competencias y Resultados:** Organizar torneos por sede, gestionar las inscripciones de atletas por disciplina (con número de dorsal) y registrar las marcas obtenidas y posiciones finales.
+
+---
+
+## Diagrama Entidad-Relación (DER)
+
+### Resumen de Entidades y Relaciones (8 Tablas)
+1. **SEDE** (`sedes`): Complejos deportivos donde se ubican las pistas y se realizan los torneos.
+2. **PISTA** (`pistas`): Pertenece a una `SEDE` (N:1). Define superficie, longitud en metros y cantidad de andariveles.
+3. **DISCIPLINA** (`disciplinas`): Pruebas atléticas (ej. 100m llanos, salto en largo) con su categoría y unidad de medida.
+4. **ENTRENADOR** (`entrenadores`): Profesionales a cargo de la preparación de los atletas.
+5. **ATLETA** (`atletas`): Deportistas registrados; pueden tener asignado un `ENTRENADOR` (N:1).
+6. **TORNEO** (`torneos`): Competencias oficiales organizadas en una `SEDE` (N:1) con fechas de inicio y fin.
+7. **INSCRIPCION** (`inscripciones`): Vincula un `ATLETA` (N:1), un `TORNEO` (N:1) y una `DISCIPLINA` (N:1), almacenando dorsal, marca registrada y posición.
+8. **RESERVA_PISTA** (`reservas_pista`): Registra turnos de entrenamiento o uso sobre una `PISTA` (N:1), solicitados por un `ATLETA` (N:1) o un `ENTRENADOR` (N:1).
+
+### Diagrama Visual (Mermaid)
+
+```mermaid
+erDiagram
+    SEDE ||--o{ PISTA : "posee"
+    SEDE ||--o{ TORNEO : "aloja"
+    ENTRENADOR ||--o{ ATLETA : "entrena"
+    TORNEO ||--o{ INSCRIPCION : "incluye"
+    ATLETA ||--o{ INSCRIPCION : "participa"
+    DISCIPLINA ||--o{ INSCRIPCION : "corresponde_a"
+    PISTA ||--o{ RESERVA_PISTA : "se_reserva_en"
+    ATLETA ||--o{ RESERVA_PISTA : "solicita"
+    ENTRENADOR ||--o{ RESERVA_PISTA : "solicita"
+
+    SEDE {
+        bigint id PK
+        varchar nombre
+        varchar direccion
+        varchar ciudad
+        varchar telefono
+    }
+
+    PISTA {
+        bigint id PK
+        varchar nombre
+        varchar tipo_superficie
+        float longitud_metros
+        int andariveles
+        bigint sede_id FK
+    }
+
+    DISCIPLINA {
+        bigint id PK
+        varchar nombre
+        varchar categoria
+        varchar unidad_medida
+        varchar descripcion
+    }
+
+    ENTRENADOR {
+        bigint id PK
+        varchar nombre
+        varchar apellido
+        varchar dni
+        varchar email
+        varchar especialidad
+    }
+
+    ATLETA {
+        bigint id PK
+        varchar nombre
+        varchar apellido
+        varchar dni
+        date fecha_nacimiento
+        varchar genero
+        varchar nacionalidad
+        bigint entrenador_id FK
+    }
+
+    TORNEO {
+        bigint id PK
+        varchar nombre
+        date fecha_inicio
+        date fecha_fin
+        varchar estado
+        bigint sede_id FK
+    }
+
+    INSCRIPCION {
+        bigint id PK
+        date fecha_inscripcion
+        int dorsal
+        varchar marca_registrada
+        int posicion
+        bigint torneo_id FK
+        bigint atleta_id FK
+        bigint disciplina_id FK
+    }
+
+    RESERVA_PISTA {
+        bigint id PK
+        date fecha
+        time hora_inicio
+        time hora_fin
+        varchar motivo
+        varchar estado
+        bigint pista_id FK
+        bigint atleta_id FK
+        bigint entrenador_id FK
+    }
