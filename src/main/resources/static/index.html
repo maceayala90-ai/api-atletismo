@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Pistas y Torneos de Atletismo</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+            <i class="bi bi-stopwatch-fill text-info fs-4"></i>
+            <span>Atletismo<span class="text-info">Pro</span> · Gestión Integral</span>
+        </a>
+        <span class="badge bg-success-subtle text-success border border-success px-3 py-2">
+            <i class="bi bi-hdd-network me-1"></i> API Conectada (SQL Server)
+        </span>
+    </div>
+</nav>
+
+<div class="container my-4">
+    <div id="alertContainer"></div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card kpi-card p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <small class="text-muted fw-semibold">Sedes / Pistas</small>
+                        <h4 class="mb-0 fw-bold mt-1"><span id="kpiSedes">0</span> / <span id="kpiPistas">0</span></h4>
+                    </div>
+                    <div class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-building"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card kpi-card p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <small class="text-muted fw-semibold">Atletas / Entrenadores</small>
+                        <h4 class="mb-0 fw-bold mt-1"><span id="kpiAtletas">0</span> / <span id="kpiEntrenadores">0</span></h4>
+                    </div>
+                    <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-people-fill"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card kpi-card p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <small class="text-muted fw-semibold">Torneos / Disciplinas</small>
+                        <h4 class="mb-0 fw-bold mt-1"><span id="kpiTorneos">0</span> / <span id="kpiDisciplinas">0</span></h4>
+                    </div>
+                    <div class="kpi-icon bg-warning-subtle text-warning"><i class="bi bi-trophy-fill"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card kpi-card p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <small class="text-muted fw-semibold">Inscripciones / Reservas</small>
+                        <h4 class="mb-0 fw-bold mt-1"><span id="kpiInscripciones">0</span> / <span id="kpiReservas">0</span></h4>
+                    </div>
+                    <div class="kpi-icon bg-info-subtle text-info"><i class="bi bi-calendar-check-fill"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+        <li class="nav-item"><i class="bi bi-building me-1"></i>Sedes</button></li>
+        <li class="nav-item"><i class="bi bi-geo-alt me-1"></i>Pistas</button></li>
+        <li class="nav-item"><i class="bi bi-lightning-charge me-1"></i>Disciplinas</button></li>
+        <li class="nav-item"><i class="bi bi-person-badge me-1"></i>Entrenadores</button></li>
+        <li class="nav-item"><i class="bi bi-person-arms-up me-1"></i>Atletas</button></li>
+        <li class="nav-item"><i class="bi bi-trophy me-1"></i>Torneos</button></li>
+        <li class="nav-item"><i class="bi bi-card-checklist me-1"></i>Inscripciones</button></li>
+        <li class="nav-item"><i class="bi bi-clock-history me-1"></i>Reservas Pista</button></li>
+    </ul>
+
+    <div class="card main-panel p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <div>
+                <h5 class="mb-0 fw-bold" id="panelTitle">Gestión de Sedes</h5>
+                <small class="text-muted" id="panelSubtitle">Administra los complejos deportivos registrados en el sistema</small>
+            </div>
+            <button class="btn btn-primary fw-semibold" id="btnNuevo">
+                <i class="bi bi-plus-lg me-1"></i> Nuevo Registro
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="modalTitle">Nuevo Registro</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            
+                <div class="modal-body" id="modalFields"></div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary fw-semibold">
+                        <i class="bi bi-save me-1"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://jsdelivr.net"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
