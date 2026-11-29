@@ -148,3 +148,13 @@ Backend estructurado por capas (`repository`, `service`, `controller`, `exceptio
 * `/api/torneos` — Administración de torneos (validación de rango de fechas)
 * `/api/inscripciones` — Inscripción de atletas por torneo y disciplina (control de duplicados y registro de marcas)
 * `/api/reservas` — Reserva horaria de pistas con validación anti-solapamiento
+
+---
+
+## Interfaz Web / Frontend (Etapa 5)
+
+Aplicación web responsiva servida desde `src/main/resources/static/` (`http://localhost:8080`) construida con **HTML5, CSS3, Bootstrap 5 y JavaScript (`fetch()`)**:
+
+* **Dashboard en tiempo real:** Tarjetas de indicadores (KPIs) con el conteo actualizado de registros en las 8 entidades.
+* **Gestión CRUD unificada:** Navegación por pestañas para administrar Sedes, Pistas, Disciplinas, Entrenadores, Atletas, Torneos, Inscripciones y Reservas de Pista mediante formularios modales dinámicos.
+* **Validación y feedback visual:** Carga automática de listas desplegables relacionales y alertas claras ante reglas de negocio (DNI duplicado, fechas inválidas o solapamiento horario de pistas).
