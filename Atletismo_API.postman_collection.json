@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "API Atletismo - 8 Entidades",
+    "schema": "https://getpostman.com"
+  },
+  "item": [
+    {
+      "name": "1. Sedes",
+      "item": [
+        { "name": "Listar Sedes (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/sedes" } },
+        { "name": "Obtener Sede por ID (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/sedes/1" } },
+        { "name": "Crear Sede (POST)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"nombre\":\"CeNARD\",\"direccion\":\"Miguel B. Sánchez 1050\",\"ciudad\":\"Buenos Aires\",\"telefono\":\"011-4704-1600\"}" }, "url": "http://localhost:8080/api/sedes" } },
+        { "name": "Actualizar Sede (PUT)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"nombre\":\"CeNARD Principal\",\"direccion\":\"Miguel B. Sánchez 1050\",\"ciudad\":\"CABA\",\"telefono\":\"011-4704-1600\"}" }, "url": "http://localhost:8080/api/sedes/1" } },
+        { "name": "Eliminar Sede (DELETE)", "request": { "method": "DELETE", "url": "http://localhost:8080/api/sedes/1" } }
+      ]
+    },
+    {
+      "name": "2. Pistas",
+      "item": [
+        { "name": "Listar Pistas (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/pistas" } },
+        { "name": "Obtener Pista por ID (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/pistas/1" } },
+        { "name": "Crear Pista (POST)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"nombre\":\"Pista Delfo Cabrera\",\"tipoSuperficie\":\"Tartán\",\"longitudMetros\":400.0,\"andariveles\":8,\"sede\":{\"id\":1}}" }, "url": "http://localhost:8080/api/pistas" } },
+        { "name": "Actualizar Pista (PUT)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"nombre\":\"Pista Delfo Cabrera Renovada\",\"tipoSuperficie\":\"Mondo\",\"longitudMetros\":400.0,\"andariveles\":8,\"sede\":{\"id\":1}}" }, "url": "http://localhost:8080/api/pistas/1" } },
+        { "name": "Eliminar Pista (DELETE)", "request": { "method": "DELETE", "url": "http://localhost:8080/api/pistas/1" } }
+      ]
+    },
+    {
+      "name": "3. Disciplinas",
+      "item": [
+        { "name": "Listar Disciplinas (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/disciplinas" } },
+        { "name": "Obtener Disciplina por ID (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/disciplinas/1" } },
+        { "name": "Crear Disciplina (POST)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"nombre\":\"100 metros llanos\",\"categoria\":\"Velocidad\",\"unidadMedida\":\"Segundos\",\"descripcion\":\"Carrera de velocidad\"}" }, "url": "http://localhost:8080/api/disciplinas" } },
+        { "name": "Actualizar Disciplina (PUT)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"nombre\":\"100 metros llanos\",\"categoria\":\"Pista\",\"unidadMedida\":\"Segundos\",\"descripcion\":\"Prueba reina\"}" }, "url": "http://localhost:8080/api/disciplinas/1" } },
+        { "name": "Eliminar Disciplina (DELETE)", "request": { "method": "DELETE", "url": "http://localhost:8080/api/disciplinas/1" } }
+      ]
+    },
+    {
+      "name": "4. Entrenadores",
+      "item": [
+        { "name": "Listar Entrenadores (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/entrenadores" } },
+        { "name": "Obtener Entrenador por ID (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/entrenadores/1" } },
+        { "name": "Crear Entrenador (POST)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"nombre\":\"Carlos\",\"apellido\":\"Gómez\",\"dni\":\"28456789\",\"email\":\"carlos@atletismo.com\",\"especialidad\":\"Velocidad\"}" }, "url": "http://localhost:8080/api/entrenadores" } },
+        { "name": "Actualizar Entrenador (PUT)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"nombre\":\"Carlos Alberto\",\"apellido\":\"Gómez\",\"dni\":\"28456789\",\"email\":\"carlos@atletismo.com\",\"especialidad\":\"Velocidad\"}" }, "url": "http://localhost:8080/api/entrenadores/1" } },
+        { "name": "Eliminar Entrenador (DELETE)", "request": { "method": "DELETE", "url": "http://localhost:8080/api/entrenadores/1" } }
+      ]
+    },
+
+    {
+      "name": "5. Atletas",
+      "item": [
+        { "name": "Listar Atletas (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/atletas" } },
+        { "name": "Obtener Atleta por ID (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/atletas/1" } },
+        { "name": "Crear Atleta (POST)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"nombre\":\"Lucía\",\"apellido\":\"Fernández\",\"dni\":\"41234567\",\"fechaNacimiento\":\"2001-05-14\",\"genero\":\"Femenino\",\"nacionalidad\":\"Argentina\",\"entrenador\":{\"id\":1}}" }, "url": "http://localhost:8080/api/atletas" } },
+        { "name": "Actualizar Atleta (PUT)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"nombre\":\"Lucía Belén\",\"apellido\":\"Fernández\",\"dni\":\"41234567\",\"fechaNacimiento\":\"2001-05-14\",\"genero\":\"Femenino\",\"nacionalidad\":\"Argentina\",\"entrenador\":{\"id\":1}}" }, "url": "http://localhost:8080/api/atletas/1" } },
+        { "name": "Eliminar Atleta (DELETE)", "request": { "method": "DELETE", "url": "http://localhost:8080/api/atletas/1" } }
+      ]
+    },
+    {
+      "name": "6. Torneos",
+      "item": [
+        { "name": "Listar Torneos (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/torneos" } },
+        { "name": "Obtener Torneo por ID (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/torneos/1" } },
+        { "name": "Crear Torneo (POST)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"nombre\":\"Grand Prix 2026\",\"fechaInicio\":\"2026-12-10\",\"fechaFin\":\"2026-12-12\",\"estado\":\"PROGRAMADO\",\"sede\":{\"id\":1}}" }, "url": "http://localhost:8080/api/torneos" } },
+        { "name": "Actualizar Torneo (PUT)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"nombre\":\"Grand Prix 2026\",\"fechaInicio\":\"2026-12-10\",\"fechaFin\":\"2026-12-12\",\"estado\":\"EN_CURSO\",\"sede\":{\"id\":1}}" }, "url": "http://localhost:8080/api/torneos/1" } },
+        { "name": "Eliminar Torneo (DELETE)", "request": { "method": "DELETE", "url": "http://localhost:8080/api/torneos/1" } }
+      ]
+    },
+    {
+      "name": "7. Inscripciones",
+      "item": [
+        { "name": "Listar Inscripciones (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/inscripciones" } },
+        { "name": "Obtener Inscripción por ID (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/inscripciones/1" } },
+        { "name": "Crear Inscripción (POST)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"fechaInscripcion\":\"2026-11-29\",\"dorsal\":104,\"marcaRegistrada\":null,\"posicion\":null,\"torneo\":{\"id\":1},\"atleta\":{\"id\":1},\"disciplina\":{\"id\":1}}" }, "url": "http://localhost:8080/api/inscripciones" } },
+        { "name": "Cargar Marca y Posición (PUT)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"fechaInscripcion\":\"2026-11-29\",\"dorsal\":104,\"marcaRegistrada\":\"11.42s\",\"posicion\":1,\"torneo\":{\"id\":1},\"atleta\":{\"id\":1},\"disciplina\":{\"id\":1}}" }, "url": "http://localhost:8080/api/inscripciones/1" } },
+        { "name": "Eliminar Inscripción (DELETE)", "request": { "method": "DELETE", "url": "http://localhost:8080/api/inscripciones/1" } }
+      ]
+    },
+    {
+      "name": "8. Reservas de Pista",
+      "item": [
+        { "name": "Listar Reservas (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/reservas" } },
+        { "name": "Obtener Reserva por ID (GET)", "request": { "method": "GET", "url": "http://localhost:8080/api/reservas/1" } },
+        { "name": "Crear Reserva (POST)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"fecha\":\"2026-12-05\",\"horaInicio\":\"09:00:00\",\"horaFin\":\"11:00:00\",\"motivo\":\"Entrenamiento\",\"estado\":\"CONFIRMADA\",\"pista\":{\"id\":1},\"atleta\":{\"id\":1},\"entrenador\":{\"id\":1}}" }, "url": "http://localhost:8080/api/reservas" } },
+        { "name": "Actualizar Reserva (PUT)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"fecha\":\"2026-12-05\",\"horaInicio\":\"09:00:00\",\"horaFin\":\"11:30:00\",\"motivo\":\"Entrenamiento extendido\",\"estado\":\"CONFIRMADA\",\"pista\":{\"id\":1},\"atleta\":{\"id\":1},\"entrenador\":{\"id\":1}}" }, "url": "http://localhost:8080/api/reservas/1" } },
+        { "name": "Eliminar Reserva (DELETE)", "request": { "method": "DELETE", "url": "http://localhost:8080/api/reservas/1" } }
+      ]
+    }
+  ]
+}
